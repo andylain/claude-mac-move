@@ -6,6 +6,8 @@ Move Claude Code from an old Mac to a new one: conversations (including the Clau
 
 > **測試版，非官方工具**，和 Anthropic 無關。目前在一台真的換機的 Mac 上搬過，其他是用模擬資料測的。舊電腦的資料請先留著，不要急著清掉。
 
+圖文教學：[換新 Mac，把整個 Claude 搬過去](https://blog.andylain.com/2026/12/move-claude-code-to-new-mac.html)
+
 裡面有兩個小工具，可以分開用：
 
 | 檔案 | 做什麼 |
