@@ -13,7 +13,7 @@ Move Claude Code from an old Mac to a new one: conversations (including the Clau
 | 檔案 | 做什麼 |
 | --- | --- |
 | [`move-claude.command`](move-claude.command) | 把舊 Mac 的 Claude 搬到新 Mac |
-| [`mac-app-picker.html`](mac-app-picker.html) | 勾選要裝的 Mac 軟體，產生一行安裝指令 |
+| [`mac-app-picker.html`](mac-app-picker.html) | 勾選要裝的 Mac 軟體，產生一行安裝指令（[線上直接用](https://host.andylain.com/mac-app-picker/)） |
 
 ## 搬 Claude
 
@@ -82,7 +82,7 @@ claude.ai 網頁上的一般聊天本來就存在雲端，登入就看得到，�
 
 ## 一次裝好 Mac 軟體
 
-下載 [`mac-app-picker.html`](mac-app-picker.html)，用瀏覽器打開，勾選軟體，複製那行指令貼到「終端機」。
+打開 **[線上版](https://host.andylain.com/mac-app-picker/)**，勾選軟體，複製那行指令貼到「終端機」。也可以下載 [`mac-app-picker.html`](mac-app-picker.html)，用瀏覽器打開。
 
 它用的是 [Homebrew](https://brew.sh/)，還沒裝的話會先裝。想加別的軟體，到 [Homebrew 的清單](https://formulae.brew.sh/cask/)找代號，加進檔案裡的 `APPS`。
 
@@ -99,7 +99,7 @@ claude.ai 網頁上的一般聊天本來就存在雲端，登入就看得到，�
 
 It copies transcripts, the desktop app's sidebar list, project folders (without `node_modules`), memory, `CLAUDE.md`, skills, agents and commands. It doesn't copy sign-ins, MCP servers, plugins, scheduled tasks or `settings.json`. On the new Mac it sets `cleanupPeriodDays` to 3650 and adds a short section to `~/.claude/CLAUDE.md`. It's safe to run again. Transcripts and the sidebar list are internal formats, so a Claude update may break this.
 
-**`mac-app-picker.html`** lets you tick Mac apps and gives you one Homebrew command to install them.
+**`mac-app-picker.html`** lets you tick Mac apps and gives you one Homebrew command to install them. [Use it online](https://host.andylain.com/mac-app-picker/).
 
 ## 授權 License
 
