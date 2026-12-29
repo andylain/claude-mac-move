@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>新 Mac 軟體一次裝好</title>
+<!-- mac-app-picker：勾選軟體，產生一行 Homebrew 安裝指令。MIT License © 2026 安迪連 Andy Lain -->
+<style>
+:root{--bg:#faf8f5;--card:#fff;--ink:#222;--sub:#666;--line:#e4dfd8;--od:#b8450a;--soft:#fceee4}
+@media(prefers-color-scheme:dark){:root{--bg:#1b1a18;--card:#262421;--ink:#f1eee9;--sub:#b3ada4;--line:#3d3a35;--od:#ff9a5c;--soft:#3a2a1f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "PingFang TC","Noto Sans TC",sans-serif}
+main{max-width:860px;margin:auto;padding:40px 18px 250px}
+h1{font-size:30px;line-height:1.3;margin:0 0 6px}
+h2{font-size:18px;margin:28px 0 10px}
+p{margin:0 0 8px;color:var(--sub)}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+label{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;min-width:0}
+label:has(:checked){border-color:var(--od);background:var(--soft)}
+label:has(:focus-visible),button:focus-visible{outline:3px solid var(--od);outline-offset:2px}
+input{width:18px;height:18px;margin:0;flex:none;accent-color:var(--od)}
+a{color:var(--od)}
+.bar{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding:12px 18px}
+.in{max-width:824px;margin:auto}
+.top{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:8px}
+.top b{flex:1;min-width:130px}
+button{font:inherit;font-size:15px;border:1px solid var(--od);border-radius:8px;padding:7px 14px;background:none;color:var(--od);cursor:pointer}
+#copy{background:#b8450a;border-color:#b8450a;color:#fff}
+button:disabled{opacity:.4;cursor:default}
+pre{margin:0;max-height:84px;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:12px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+ol{margin:0;padding-left:24px}
+</style>
+</head>
+<body>
+<main>
+<h1>新 Mac 軟體一次裝好</h1>
+<p>勾選要裝的軟體，複製下面那行，貼到「終端機」按 Enter。</p>
+<div id="list"></div>
+<h2>要自己到 App Store 裝的</h2>
+<p><a href="https://apps.apple.com/tw/app/line/id539883307?mt=12" target="_blank" rel="noopener">LINE</a></p>
+<h2>貼上之後</h2>
+<ol>
+<li>第一次會先裝 Homebrew（Mac 上常用的免費安裝工具），要輸入這台 Mac 的密碼，再按一次 Enter</li>
+<li>輸入密碼時畫面不會動，是正常的</li>
+<li>用 Homebrew 裝過的會跳過，不會重裝</li>
+<li>裝好後，付費軟體一樣要登入自己的帳號</li>
+</ol>
+</main>
+<div class="bar"><div class="in">
+<div class="top"><b id="n" aria-live="polite"></b><button id="clear" type="button">清空</button><button id="copy" type="button">複製指令</button></div>
+<pre id="cmd" tabindex="0"></pre>
+</div></div>
+<script>
+// 想加軟體：到 https://formulae.brew.sh/cask/ 找代號，照格式加一行
+const APPS = {
+  '瀏覽器': [['google-chrome','Google Chrome'],['firefox','Firefox'],['microsoft-edge','Microsoft Edge'],['brave-browser','Brave']],
+  '雲端硬碟': [['google-drive','Google 雲端硬碟'],['dropbox','Dropbox']],
+  '溝通': [['slack','Slack'],['microsoft-teams','Microsoft Teams'],['zoom','Zoom'],['telegram','Telegram'],['discord','Discord'],['whatsapp','WhatsApp']],
+  'AI': [['claude','Claude'],['chatgpt','ChatGPT']],
+  '文書筆記': [['microsoft-office','Microsoft Office'],['notion','Notion'],['obsidian','Obsidian']],
+  '設計': [['adobe-creative-cloud','Adobe Creative Cloud'],['figma','Figma'],['canva','Canva'],['blender','Blender']],
+  '影音': [['spotify','Spotify'],['iina','IINA 播放器'],['vlc','VLC'],['obs','OBS 錄影直播'],['handbrake-app','HandBrake 轉檔'],['audacity','Audacity 錄音']],
+  '寫程式': [['visual-studio-code','VS Code'],['github','GitHub Desktop'],['iterm2','iTerm2'],['warp','Warp'],['docker-desktop','Docker Desktop'],['local','Local（WordPress）']],
+  '小工具': [['raycast','Raycast'],['rectangle','Rectangle 視窗排列'],['keka','Keka 壓縮'],['the-unarchiver','The Unarchiver 解壓縮'],['appcleaner','AppCleaner 移除軟體'],['stats','Stats 系統狀態'],['1password','1Password'],['bitwarden','Bitwarden'],['chrome-remote-desktop-host','Chrome 遠端桌面']],
+};
+const $ = id => document.getElementById(id);
+for (const [title, apps] of Object.entries(APPS)) {
+  const h = document.createElement('h2'), g = document.createElement('div');
+  h.textContent = title; g.className = 'g';
+  for (const [id, name] of apps) {
+    const l = document.createElement('label'), c = document.createElement('input');
+    c.type = 'checkbox'; c.value = id; l.append(c, name); g.append(l);
+  }
+  $('list').append(h, g);
+}
+const build = ids => `(find_brew() { for p in /opt/homebrew/bin/brew /usr/local/bin/brew; do [ -x "$p" ] && echo "$p" && return; done; }; B=$(find_brew); [ -n "$B" ] || { /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"; B=$(find_brew); }; [ -n "$B" ] || { echo "Homebrew 沒有裝成功，請看上面的訊息"; exit 1; }; F=""; for a in ${ids.join(' ')}; do "$B" list --cask "$a" >/dev/null 2>&1 || "$B" install --cask "$a" || F="$F $a"; done; [ -z "$F" ] && echo "✅ 全部裝好了" || echo "❗ 沒有裝：$F（如果是以前自己下載裝過的，可以不用理它）")`;
+let cmd = '';
+function update() {
+  const ids = [...document.querySelectorAll('input:checked')].map(c => c.value);
+  cmd = ids.length ? build(ids) : '';
+  $('n').textContent = ids.length ? `選了 ${ids.length} 個` : '還沒選軟體';
+  $('cmd').textContent = cmd || '勾選軟體後，指令會出現在這裡';
+  $('copy').disabled = $('clear').disabled = !ids.length;
+}
+$('list').onchange = update;
+$('clear').onclick = () => { document.querySelectorAll('input:checked').forEach(c => c.checked = false); update(); };
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText(cmd); }
+  catch { const r = document.createRange(); r.selectNodeContents($('cmd')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); }
+  $('copy').textContent = '已複製'; setTimeout(() => $('copy').textContent = '複製指令', 1500);
+};
+update();
+</script>
+</body>
+</html>
